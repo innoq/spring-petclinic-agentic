@@ -1,24 +1,49 @@
 {
-  "name": "Java",
+  "name": "PetClinic with Claude Code",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
       "version": "17.0.21.1-ms",
       "jdkDistro": "ms"
     },
-    "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
-    "ghcr.io/devcontainers/features/github-cli:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    },
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
   },
-
+  "containerEnv": {
+    "LANG": "C.UTF-8",
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+  "remoteEnv": {
+    "PATH": "${containerEnv:PATH}:/home/vscode/.local/bin"
+  },
+  "mounts": [
+    "source=petclinic-agentic-claude-config,target=/home/vscode/.claude,type=volume",
+    "source=petclinic-agentic-maven-cache,target=/home/vscode/.m2,type=volume"
+  ],
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [
+    8080
+  ],
+  "portsAttributes": {
+    "8080": {
+      "label": "PetClinic"
+    }
+  },
   "customizations": {
     "vscode": {
-      "settings": {},
       "extensions": [
+        "anthropic.claude-code",
         "redhat.vscode-xml",
-        "visualstudioexptteam.vscodeintellicode",
         "vscjava.vscode-java-pack"
-      ]
+      ],
+      "settings": {
+        "java.import.gradle.enabled": false
+      }
     }
   },
   "remoteUser": "vscode"

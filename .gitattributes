@@ -6,3 +6,4 @@
 *.bat           text eol=crlf
 
 src/main/resources/static/resources/css/petclinic.css linguist-generated=true
+*.sh            text eol=lf
