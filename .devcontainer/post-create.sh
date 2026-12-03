@@ -12,11 +12,25 @@ for attempt in 1 2 3; do
   sleep 10
 done
 
+# Graphviz (dot) for the mikado-graph skill, which renders its graphs with "dot -Tsvg".
+sudo apt-get update -qq && sudo apt-get install -y -qq graphviz \
+  || echo "Graphviz could not be installed"
+
 # Chromium for the Playwright MCP server (.mcp.json), so Claude can browse the running app.
 # Uses the Playwright version bundled with the pinned @playwright/mcp, so browser and server match.
 PW_MCP=$(python3 -c 'import json; print(next(a for a in json.load(open(".mcp.json"))["mcpServers"]["playwright"]["args"] if a.startswith("@playwright/mcp")))')
 npx -y -p "$PW_MCP" playwright install --with-deps chromium \
   || echo "Chromium for Playwright could not be installed"
+
+# Skill plugins from .claude/settings.json, installed up front so Claude Code doesn't ask on first start.
+# Updates come automatically later (autoUpdate in .claude/settings.json).
+export PATH="$PATH:$HOME/.local/bin"
+for mp in feststelltaste/agentic mattpocock/skills; do
+  claude plugin marketplace add "$mp" || echo "Marketplace $mp could not be added"
+done
+for plugin in feststelltaste@feststelltaste mattpocock-skills@mattpocock; do
+  claude plugin install "$plugin" --scope project || echo "Plugin $plugin could not be installed"
+done
 
 # Skip the first-run questions of Claude Code (terminal theme, trust for this folder)
 # and approve the project's MCP servers from .mcp.json.

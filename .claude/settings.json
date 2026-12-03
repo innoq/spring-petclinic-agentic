@@ -1,0 +1,16 @@
+{
+  "extraKnownMarketplaces": {
+    "feststelltaste": {
+      "source": { "source": "github", "repo": "feststelltaste/agentic" },
+      "autoUpdate": true
+    },
+    "mattpocock": {
+      "source": { "source": "github", "repo": "mattpocock/skills" },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "feststelltaste@feststelltaste": true,
+    "mattpocock-skills@mattpocock": true
+  }
+}
