@@ -32,8 +32,8 @@ for plugin in feststelltaste@feststelltaste mattpocock-skills@mattpocock; do
   claude plugin install "$plugin" --scope project || echo "Plugin $plugin could not be installed"
 done
 
-# Skip the first-run questions of Claude Code (terminal theme, trust for this folder)
-# and approve the project's MCP servers from .mcp.json.
+# Skip the first-run questions of Claude Code (terminal theme, trust for this folder).
+# Trust makes Claude Code honor .claude/settings.json, which approves the Playwright MCP server.
 # Keeps existing values, only fills in what is missing.
 python3 - "$PWD" <<'PY'
 import json, os, sys
@@ -43,8 +43,5 @@ d["hasCompletedOnboarding"] = True
 d["theme"] = d.get("theme") or "auto"
 proj = d.setdefault("projects", {}).setdefault(sys.argv[1], {})
 proj["hasTrustDialogAccepted"] = True
-servers = proj.setdefault("enabledMcpjsonServers", [])
-if "playwright" not in servers:
-    servers.append("playwright")
 json.dump(d, open(p, "w"), indent=2)
 PY
